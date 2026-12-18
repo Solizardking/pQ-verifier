@@ -1,0 +1,6 @@
+CLAWD pQ-verifier
+
+Contains material extracted and adapted from Solana Clawd's solana-os-pq
+registry-intent prototype. The upstream protocol's commitment and intent
+wire formats are retained. This release removes production integration,
+account processing, unrelated signature backends, and wallet key handling.
