@@ -1,0 +1,29 @@
+name: Rust regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  locked-tests:
+    name: Locked synthetic tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the documented Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Run synthetic regression suite
+        run: cargo +1.100.1 test --locked --all-targets
