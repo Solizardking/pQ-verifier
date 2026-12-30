@@ -15,7 +15,7 @@ sha2 = "=0.10.9"
 thiserror = "=2.0.21"
 
 [dev-dependencies]
-serde_json = "=1.0.145"
+serde_json = "=1.0.157"
 sha3 = "=0.10.9"
 
 # The PQ crates are generic, so their code is compiled into the calling crate,
