@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   locked-tests:
-    name: Locked synthetic tests
+    name: Locked synthetic tests & receipt harness
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -24,6 +24,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the documented Rust toolchain
-        run: rustup toolchain install 1.100.1 --profile minimal
+        run: rustup toolchain install 1.100.1 --profile minimal --component clippy
+      - name: Run locked Clippy lints
+        run: cargo +1.100.1 clippy --locked --all-targets -- -D warnings
       - name: Run synthetic regression suite
         run: cargo +1.100.1 test --locked --all-targets
+      - name: Verify portable public-vector receipt harness
+        run: cargo +1.100.1 run --locked --release --example vector_receipt > /dev/null
